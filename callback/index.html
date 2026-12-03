@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Signed in · Leonida Notes</title><link rel="stylesheet" href="../style.css"></head><body>
+<h1 id="h">Signed in</h1>
+<p id="msg">Copy this page's address and paste it into the window that asked for it.</p>
+<p><button id="b" style="font:inherit;padding:.5rem 1rem;cursor:pointer">Copy address</button> <span id="ok" class="muted"></span></p>
+<p class="muted">This page sends nothing anywhere: the address stays in your browser until you paste it.</p>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get("error")) {
+  document.getElementById("h").textContent = "Sign-in failed";
+  document.getElementById("msg").textContent = (q.get("error_description") || q.get("error")) + ". Run the sign-in again.";
+  document.getElementById("b").hidden = true;
+} else if (!q.get("code")) {
+  document.getElementById("h").textContent = "Nothing to copy";
+  document.getElementById("msg").textContent = "This page is where TikTok sends you back after signing in.";
+  document.getElementById("b").hidden = true;
+}
+document.getElementById("b").onclick = () => navigator.clipboard.writeText(location.href)
+  .then(() => document.getElementById("ok").textContent = "Copied. Paste it into the window now.");
+</script>
+</body></html>
